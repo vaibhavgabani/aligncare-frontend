@@ -1,0 +1,47 @@
+/* ==========================================================================
+   MINIMALIST ENTERPRISE SAAS DESIGN SYSTEM — AVAILABILITY SETTINGS
+   ========================================================================== */
+
+.availability-saas-wrapper {
+  background-color: #FFFFFF;
+  color: #202223;
+  font-family: 'Inter', system-ui, sans-serif;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.availability-theme {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #202223;
+}
+
+/* Routine day rows */
+.routine-day-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #EAEAEA;
+  background-color: #FFFFFF;
+  transition: background-color 0.15s ease;
+}
+
+.routine-day-row:hover {
+  background-color: #F8F8F8;
+}
+
+.routine-day-row:last-child {
+  border-bottom: none;
+}
+
+/* Overrides list */
+.override-item-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}

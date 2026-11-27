@@ -1,0 +1,10 @@
+/* ==========================================================================
+   MINIMALIST ENTERPRISE SAAS DESIGN SYSTEM — PATIENTS DIRECTORY
+   ========================================================================== */
+
+.patients-tab-wrapper {
+  background-color: #FFFFFF;
+  color: #202223;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100%;
+}
