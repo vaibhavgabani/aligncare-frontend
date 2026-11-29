@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import toast from 'react-hot-toast';
 import { 
   X, 
@@ -54,8 +54,14 @@ const InviteStaffModal = ({ isOpen, onClose, onInvited }) => {
         return;
       }
       if (!res.ok) throw new Error();
+      const data = await res.json().catch(() => ({}));
 
-      toast.success(`Invitation sent to ${form.name}! Access details emailed.`);
+      toast.success(
+        data.temp_password
+          ? `Account created for ${form.name}. Temporary password: ${data.temp_password}`
+          : `Invitation sent to ${form.name}! Access details emailed.`,
+        { duration: 15000 },
+      );
       onInvited?.();
       onClose();
       setForm({ name: '', email: '', phone: '', role: 'doctor' });

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useAuth, useUser } from '@clerk/clerk-react';
+import { useAuth, useUser } from '../../../lib/auth';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 const AuthRedirect = ({ children }) => {
@@ -65,7 +65,7 @@ const AuthRedirect = ({ children }) => {
           return;
         }
 
-        // Fallback: If publicMetadata is not set in Clerk, check backend
+        // Fallback: if the role is missing, ask the backend
         const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
         const res = await fetch(`${apiUrl}/api/auth/me`, {
           headers: { Authorization: `Bearer ${token}` }

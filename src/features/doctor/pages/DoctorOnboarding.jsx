@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useUser, useAuth, useClerk } from '@clerk/clerk-react';
+import { useUser, useAuth, useAccount } from '../../../lib/auth';
 import { 
   UserRound, 
   Phone, 
@@ -26,7 +26,7 @@ const SUGGESTED_SPECIALIZATIONS = [
 const DoctorOnboarding = ({ onComplete }) => {
   const { user } = useUser();
   const { getToken } = useAuth();
-  const { signOut } = useClerk();
+  const { signOut } = useAccount();
   
   const [formData, setFormData] = useState({
     phone: '',

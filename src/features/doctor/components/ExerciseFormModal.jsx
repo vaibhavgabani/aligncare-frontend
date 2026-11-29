@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import {
   X, Video, Image as ImageIcon, Loader2, Trash2, Plus, AlertTriangle
 } from 'lucide-react';

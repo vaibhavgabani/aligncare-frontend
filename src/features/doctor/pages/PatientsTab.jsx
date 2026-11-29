@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import { Loader2, Search, ArrowRight, User, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import AlertSection from '../components/AlertSection';

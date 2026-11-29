@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useUser } from '@clerk/clerk-react';
+import { useUser } from '../../../lib/auth';
 import { Loader2, ChevronLeft, ChevronRight, Info, Calendar as CalendarIcon, Clock, CheckCircle2 } from 'lucide-react';
 
 const PreviewTab = ({ getToken }) => {

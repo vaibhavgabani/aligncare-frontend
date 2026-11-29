@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import { X, AlertCircle, Calendar, CheckCircle2 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 

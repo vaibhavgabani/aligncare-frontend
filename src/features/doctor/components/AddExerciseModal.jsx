@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import { Search, Loader2, X, ChevronLeft, Dumbbell, Plus } from 'lucide-react';
 import { calculateExpectedSessions, encodeDays } from '../../../utils/scheduleUtils';
 

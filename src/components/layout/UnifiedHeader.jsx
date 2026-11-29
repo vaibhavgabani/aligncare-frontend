@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { UserButton } from '@clerk/clerk-react';
+import { UserButton } from '../../lib/auth';
 import Logo from '../common/Logo';
 
 const UnifiedHeader = ({ brandLink, roleName, navigation, userName }) => {

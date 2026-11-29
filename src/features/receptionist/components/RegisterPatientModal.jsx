@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import toast from 'react-hot-toast';
+import { useAuth } from '../../../lib/auth';
 import { X, UserPlus, Loader2, Calendar, UserRound, Phone, MapPin, Mail } from 'lucide-react';
 
 const RegisterPatientModal = ({ isOpen, onClose, onRegistered }) => {
@@ -44,6 +45,9 @@ const RegisterPatientModal = ({ isOpen, onClose, onRegistered }) => {
       const data = await res.json();
       
       if (res.ok && data.success) {
+        if (data.temp_password) {
+          toast.success(`Account created for ${data.patient.name}. Temporary password: ${data.temp_password}`, { duration: 15000 });
+        }
         onRegistered(data.patient);
         onClose();
       } else {

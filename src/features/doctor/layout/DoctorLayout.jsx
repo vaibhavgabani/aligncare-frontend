@@ -18,7 +18,7 @@ import {
   ChevronDown,
   Check
 } from 'lucide-react';
-import { UserButton, useUser, useAuth } from '@clerk/clerk-react';
+import { UserButton, useUser, useAuth } from '../../../lib/auth';
 import Logo from '../../../components/common/Logo';
 import DoctorOnboarding from '../pages/DoctorOnboarding';
 import '../pages/DoctorDashboard.css';

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import { format, isFuture as isDateFuture, parseISO, subDays } from 'date-fns';
 import {
   ResponsiveContainer,

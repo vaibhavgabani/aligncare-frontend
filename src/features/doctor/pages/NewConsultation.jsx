@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate, useParams, Link } from 'react-router-dom';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import {
   Loader2, ArrowLeft, Stethoscope, AlertTriangle, Layers, Save, ArrowRight
 } from 'lucide-react';

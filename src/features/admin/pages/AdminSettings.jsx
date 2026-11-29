@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useUser, useClerk } from '@clerk/clerk-react';
+import { useUser, useAccount } from '../../../lib/auth';
 import { 
   Building2, 
   Phone, 
@@ -18,7 +18,7 @@ const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const AdminSettings = () => {
   const { user } = useUser();
-  const { openUserProfile } = useClerk();
+  const { openUserProfile } = useAccount();
   const [clinicInfo, setClinicInfo] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -92,7 +92,7 @@ const AdminSettings = () => {
                 <div className="text-[#202223] flex items-center gap-1.5 font-mono">
                   <Phone size={13} className="text-[#008060]" />
                   <span>{user?.primaryPhoneNumber?.phoneNumber || (
-                    <span className="text-[#8A8A8A] font-sans text-[12px]">Not set — add via Update Profile</span>
+                    <span className="text-[#8A8A8A] font-sans text-[12px]">Not set</span>
                   )}</span>
                 </div>
                 <p className="text-[10px] text-[#8A8A8A] mt-0.5 leading-snug">
@@ -112,7 +112,7 @@ const AdminSettings = () => {
             </button>
             <span className="text-[11px] text-[#8A8A8A] flex items-center gap-1">
               <CheckCircle2 size={13} className="text-[#008060]" />
-              <span>Clerk Live Sync</span>
+              <span>Account Secured</span>
             </span>
           </div>
         </div>

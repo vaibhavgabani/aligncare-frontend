@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import {
   Dumbbell, Plus, Search, Loader2, Video, Image as ImageIcon,
   MoreVertical, Edit2, EyeOff, Eye, AlertTriangle, Layers, Activity, CheckCircle2

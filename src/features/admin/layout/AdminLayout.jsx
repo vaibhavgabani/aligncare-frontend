@@ -14,7 +14,7 @@ import {
   LogOut,
   Activity
 } from 'lucide-react';
-import { UserButton, useUser, useClerk } from '@clerk/clerk-react';
+import { UserButton, useUser, useAccount } from '../../../lib/auth';
 import Logo from '../../../components/common/Logo';
 
 const REGIONS = [
@@ -26,7 +26,7 @@ const REGIONS = [
 
 const AdminLayout = () => {
   const { user, isLoaded } = useUser();
-  const { signOut } = useClerk();
+  const { signOut } = useAccount();
   const location = useLocation();
   const navigate = useNavigate();
 

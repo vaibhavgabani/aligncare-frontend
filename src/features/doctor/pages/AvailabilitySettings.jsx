@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import { Loader2, Clock, CalendarDays, Eye, CheckCircle2 } from 'lucide-react';
 import WeeklyRoutineTab from '../components/WeeklyRoutineTab';
 import DateOverridesTab from '../components/DateOverridesTab';

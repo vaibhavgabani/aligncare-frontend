@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import { X, Calendar, Clock, User, Stethoscope, FileText, Loader2, Ban, CheckCircle2 } from 'lucide-react';
 
 const ViewAppointmentModal = ({ isOpen, onClose, appointment, onCancelled }) => {

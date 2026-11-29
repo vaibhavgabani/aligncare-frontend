@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import { Loader2, Activity, AlertTriangle, CheckCircle2, FileText, Frown, ChevronDown, ChevronUp } from 'lucide-react';
 
 const PatientComplianceTab = ({ patientId }) => {

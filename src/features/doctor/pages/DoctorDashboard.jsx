@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import { 
   Calendar, 
   Loader2, 
@@ -15,6 +15,20 @@ import './DoctorDashboard.css';
 
 const DoctorDashboard = () => {
   const { getToken } = useAuth();
+  const [docProfile, setDocProfile] = useState(null);
+  useEffect(() => {
+    (async () => {
+      try {
+        const token = await getToken();
+        const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/doctors/profile`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.ok) setDocProfile(await res.json());
+      } catch { /* greeting falls back to defaults */ }
+    })();
+  }, [getToken]);
+  const doctorFirstName = (docProfile?.user?.name || '').replace(/^Dr\.?\s*/i, '').split(' ')[0] || 'Doctor';
+  const doctorSpecialty = docProfile?.profile?.specialization || 'Physiotherapy';
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -330,10 +344,10 @@ const DoctorDashboard = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EAEAEA] pb-4">
         <div>
           <h1 className="text-[20px] font-semibold text-[#202223] tracking-tight m-0">
-            {greeting}, Dr. Gaurang
+            {greeting}, Dr. {doctorFirstName}
           </h1>
           <p className="text-[13px] text-[#616161] font-normal mt-0.5">
-            Orthopedic Physiotherapy · Clinic is active & accepting consultations
+            {doctorSpecialty} · Clinic is active & accepting consultations
           </p>
         </div>
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth, useClerk } from '@clerk/clerk-react';
+import { useAuth, useAccount } from '../../../lib/auth';
 import { useNavigate } from 'react-router-dom';
 import {
   User, 
@@ -36,7 +36,7 @@ const formatDate = (dateStr) => {
 
 const ProfilePage = () => {
   const { getToken } = useAuth();
-  const { signOut } = useClerk();
+  const { signOut } = useAccount();
   const navigate = useNavigate();
 
   const [profile, setProfile] = useState(null);

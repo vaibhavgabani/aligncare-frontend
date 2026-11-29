@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import { X, IndianRupee, Loader2, CheckCircle2, Send, CreditCard } from 'lucide-react';
 
 const CollectPaymentModal = ({ isOpen, onClose, appointment, onPaymentComplete }) => {

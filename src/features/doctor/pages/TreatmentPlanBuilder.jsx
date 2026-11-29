@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams, Link } from 'react-router-dom';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import {
   Loader2, ArrowLeft, Dumbbell, Plus, Edit2, Trash2, CheckCircle2,
   AlertTriangle

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useUser, useAuth } from '@clerk/clerk-react';
+import { useUser, useAuth } from '../../../lib/auth';
 import { useNavigate, Link } from 'react-router-dom';
 import { Loader2, ShieldCheck, KeyRound, AlertCircle, ArrowLeft } from 'lucide-react';
 import Logo from '../../../components/common/Logo';
@@ -31,7 +31,7 @@ const ForcePasswordChange = () => {
     setLoading(true);
 
     try {
-      // 1. Update the password in Clerk
+      // 1. Update the password
       await user.updatePassword({
         newPassword: password,
       });

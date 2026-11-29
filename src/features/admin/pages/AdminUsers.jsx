@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../../../lib/auth';
 import EditUserDrawer from '../components/EditUserDrawer';
 import InviteStaffModal from '../components/InviteStaffModal';
 import { 
