@@ -1,6 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 
+// YouTube / Vimeo links play in an embedded player; uploaded files use <video>
+const embedUrl = (url) => {
+  const yt = url?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}?rel=0&modestbranding=1`;
+  const vm = url?.match(/vimeo\.com\/(\d+)/);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
+  return null;
+};
+
 const ExerciseMediaCarousel = ({ videoUrl, imageUrls }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const videoRef = useRef(null);
@@ -44,7 +53,16 @@ const ExerciseMediaCarousel = ({ videoUrl, imageUrls }) => {
   return (
     <div className="relative w-full h-full overflow-hidden bg-transparent">
       <div className="flex items-center justify-center w-full h-full">
-        {currentItem.type === 'video' ? (
+        {currentItem.type === 'video' && embedUrl(currentItem.url) ? (
+          <iframe
+            src={embedUrl(currentItem.url)}
+            title="Exercise demonstration"
+            className="w-full h-full"
+            style={{ border: 'none', minHeight: 240 }}
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        ) : currentItem.type === 'video' ? (
           <video
             ref={videoRef}
             src={currentItem.url}
